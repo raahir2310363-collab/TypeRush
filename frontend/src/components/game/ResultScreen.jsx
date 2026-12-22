@@ -26,13 +26,13 @@ const ResultScreen = ({
     }));
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#323437] animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1530] animate-fadeIn">
             <div className="w-full max-w-4xl px-8">
 
                 {/* Key Stats - Large Display */}
                 <div className="flex justify-center gap-16 mb-12">
                     <div className="text-center">
-                        <div className="text-7xl font-bold text-yellow-400 mb-2">
+                        <div className="text-7xl font-bold text-fuchsia-400 mb-2">
                             {Math.round(wpm)}
                         </div>
                         <div className="text-sm text-gray-500 uppercase tracking-widest">
@@ -41,7 +41,7 @@ const ResultScreen = ({
                     </div>
 
                     <div className="text-center">
-                        <div className="text-7xl font-bold text-yellow-400 mb-2">
+                        <div className="text-7xl font-bold text-fuchsia-400 mb-2">
                             {Math.round(accuracy)}%
                         </div>
                         <div className="text-sm text-gray-500 uppercase tracking-widest">
@@ -81,7 +81,7 @@ const ResultScreen = ({
 
                 {/* WPM Chart */}
                 {chartData.length > 0 && (
-                    <div className="mb-8 bg-[#2c2e31] rounded-lg p-6 border border-gray-700">
+                    <div className="mb-8 bg-[#241d42] rounded-lg p-6 border border-gray-700">
                         <ResponsiveContainer width="100%" height={200}>
                             <LineChart data={chartData}>
                                 <CartesianGrid strokeDasharray="3 3" stroke="#3a3c3f" />
@@ -96,7 +96,7 @@ const ResultScreen = ({
                                 />
                                 <Tooltip
                                     contentStyle={{
-                                        backgroundColor: '#2c2e31',
+                                        backgroundColor: '#241d42',
                                         border: '1px solid #646669',
                                         borderRadius: '4px',
                                         color: '#d1d0c5'
@@ -106,7 +106,7 @@ const ResultScreen = ({
                                 <Line
                                     type="monotone"
                                     dataKey="wpm"
-                                    stroke="#e2b714"
+                                    stroke="#d946ef"
                                     strokeWidth={2}
                                     dot={false}
                                     name="WPM"
@@ -154,7 +154,7 @@ const ResultScreen = ({
 
 // Stat Card Component
 const StatCard = ({ label, value, className = "" }) => (
-    <div className={`bg-[#2c2e31] rounded-lg p-4 border border-gray-700 ${className}`}>
+    <div className={`bg-[#241d42] rounded-lg p-4 border border-gray-700 ${className}`}>
         <div className="text-xs text-gray-500 uppercase tracking-widest mb-2">
             {label}
         </div>
@@ -170,13 +170,13 @@ const ActionButton = ({ icon, label, onClick }) => (
         onClick={onClick}
         className={clsx(
             "flex flex-col items-center gap-2 px-6 py-4",
-            "bg-[#2c2e31] rounded-lg border border-gray-700",
-            "hover:bg-[#3a3c3f] hover:border-yellow-400",
+            "bg-[#241d42] rounded-lg border border-gray-700",
+            "hover:bg-[#3a3c3f] hover:border-fuchsia-400",
             "transition-all duration-200",
             "group"
         )}
     >
-        <span className="text-2xl text-gray-500 group-hover:text-yellow-400 transition-colors">
+        <span className="text-2xl text-gray-500 group-hover:text-fuchsia-400 transition-colors">
             {icon}
         </span>
         <span className="text-xs text-gray-500 uppercase tracking-widest group-hover:text-gray-300 transition-colors">

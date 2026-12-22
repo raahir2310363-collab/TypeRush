@@ -1,4 +1,4 @@
-# FastFingers - MonkeyType-Inspired Typing Game
+# TypeRush - MonkeyType-Inspired Typing Game
 
 A feature-rich, MonkeyType-inspired typing game built with **Spring Boot** (backend) and **React** (frontend). This project demonstrates advanced object-oriented programming concepts, real-time multiplayer functionality, and modern web development practices.
 

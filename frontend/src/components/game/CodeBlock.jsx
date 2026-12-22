@@ -15,7 +15,7 @@ const CodeBlock = ({ text, userInput }) => {
         // Highlight current character
         if (index === userInput.length) {
           return (
-            <span key={index} className="bg-yellow-400/20 border-l-2 border-yellow-400 text-gray-200">
+            <span key={index} className="bg-fuchsia-400/20 border-l-2 border-fuchsia-400 text-gray-200">
               {char}
             </span>
           );

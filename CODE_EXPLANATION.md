@@ -1,4 +1,4 @@
-# FastFingers - Code Explanation Guide
+# TypeRush - Code Explanation Guide
 
 > **Detailed code snippets and explanations for key components: Threading, Multiplayer, and Spring Boot**
 

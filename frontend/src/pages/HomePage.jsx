@@ -7,7 +7,7 @@ const CompactCard = ({ title, icon, color, isLocked, onClick }) => (
     onClick={onClick}
     className={`
       relative group cursor-pointer 
-      bg-[#2c2e31] hover:bg-[#323437] 
+      bg-[#241d42] hover:bg-[#1a1530] 
       border border-transparent hover:border-${color}-500/50 
       rounded-xl p-4 transition-all duration-300 ease-out
       flex flex-col items-center justify-center gap-2

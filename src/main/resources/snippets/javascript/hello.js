@@ -1,6 +1,6 @@
 function greet(name) {
   console.log(`Hello, ${name}!`);
-  return `Welcome to FastFingers, ${name}`;
+  return `Welcome to TypeRush, ${name}`;
 }
 
 const message = greet("Developer");

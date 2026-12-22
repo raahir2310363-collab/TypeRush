@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import authService from '../../services/authService';
 import useTypingEngine from "../../hooks/useTypingEngine";
 import useGameConfig from "../../hooks/useGameConfig";
 import ResultScreen from "./ResultScreen";
@@ -287,7 +286,7 @@ const TypingArea = () => {
     } catch (error) {
       clearGhost();
       if (isCodeMode) {
-        setTextToType(`public class FastFingers {\n  public static void main(String[] args) {\n    System.out.println("Server Offline");\n  }\n}`);
+        setTextToType(`public class TypeRush {\n  public static void main(String[] args) {\n    System.out.println("Server Offline");\n  }\n}`);
       } else {
         setTextToType("the quick brown fox jumps over the lazy dog and runs through the forest with great speed and agility");
       }
@@ -397,8 +396,8 @@ const TypingArea = () => {
 
       {!isFocused && phase !== 'finished' && (
         <div className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer backdrop-blur-[2px]" style={{ top: '80px' }}>
-          <div className="flex items-center gap-3 text-gray-400 bg-[#323437]/90 px-6 py-3 rounded-lg shadow-2xl border border-gray-700">
-            <span className="animate-pulse text-yellow-400">🖱</span>
+          <div className="flex items-center gap-3 text-gray-400 bg-[#1a1530]/90 px-6 py-3 rounded-lg shadow-2xl border border-gray-700">
+            <span className="animate-pulse text-fuchsia-400">🖱</span>
             <span>Click to Focus</span>
           </div>
         </div>
@@ -406,7 +405,7 @@ const TypingArea = () => {
 
       {/* STATS HEADER */}
       <div className={clsx("flex w-full max-w-4xl justify-between items-end mb-8 transition-opacity duration-300", { "opacity-0": !isFocused && phase !== 'finished' })}>
-        <div className="text-3xl font-bold text-yellow-400">
+        <div className="text-3xl font-bold text-fuchsia-400">
           <div className="text-xs text-gray-500 font-normal uppercase tracking-widest mb-1">WPM</div>
           {wpm}
         </div>
@@ -459,7 +458,7 @@ const TypingArea = () => {
           {/* Smooth Cursor with Diagonal Glide */}
           {phase !== 'finished' && (
             <div
-              className="absolute z-10 bg-yellow-400 animate-pulse"
+              className="absolute z-10 bg-fuchsia-400 animate-pulse"
               style={{
                 left: `${cursorPosition.left}px`,
                 top: `${cursorPosition.top}px`,
@@ -553,43 +552,24 @@ const TypingArea = () => {
 
       {/* MODE BUTTONS - Same as HomePage */}
       <div className="relative z-50 w-full max-w-4xl px-8 mt-8" style={{ pointerEvents: 'auto', position: 'relative' }}>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 gap-4">
           {/* Practice Mode */}
           <div
             onClick={() => navigate('/')}
-            className="relative group cursor-pointer bg-[#2c2e31] hover:bg-[#323437] border border-transparent hover:border-yellow-500/50 rounded-xl p-4 transition-all duration-300 ease-out flex flex-col items-center justify-center gap-2 w-full h-24 overflow-hidden"
+            className="relative group cursor-pointer bg-[#241d42] hover:bg-[#1a1530] border border-transparent hover:border-fuchsia-500/50 rounded-xl p-4 transition-all duration-300 ease-out flex flex-col items-center justify-center gap-2 w-full h-24 overflow-hidden"
           >
-            <div className="text-2xl text-yellow-400 group-hover:scale-110 transition duration-300">⌨</div>
+            <div className="text-2xl text-fuchsia-400 group-hover:scale-110 transition duration-300">⌨</div>
             <div className="text-xs font-bold text-gray-400 group-hover:text-gray-200 uppercase tracking-widest">PRACTICE</div>
           </div>
 
           {/* Code Mode */}
           <div
             onClick={() => navigate('/practice?mode=code')}
-            className="relative group cursor-pointer bg-[#2c2e31] hover:bg-[#323437] border border-transparent hover:border-green-500/50 rounded-xl p-4 transition-all duration-300 ease-out flex flex-col items-center justify-center gap-2 w-full h-24 overflow-hidden"
+            className="relative group cursor-pointer bg-[#241d42] hover:bg-[#1a1530] border border-transparent hover:border-green-500/50 rounded-xl p-4 transition-all duration-300 ease-out flex flex-col items-center justify-center gap-2 w-full h-24 overflow-hidden"
           >
             <div className="text-2xl text-green-400 group-hover:scale-110 transition duration-300">&lt;/&gt;</div>
             <div className="text-xs font-bold text-gray-400 group-hover:text-gray-200 uppercase tracking-widest">CODE MODE</div>
           </div>
-
-          {/* Multiplayer */}
-          <div
-            onClick={() => {
-              const isLoggedIn = authService.isAuthenticated() && !authService.isGuest();
-              navigate(isLoggedIn ? '/room' : '/login');
-            }}
-            className="relative group cursor-pointer bg-[#2c2e31] hover:bg-[#323437] border border-transparent hover:border-blue-500/50 rounded-xl p-4 transition-all duration-300 ease-out flex flex-col items-center justify-center gap-2 w-full h-24 overflow-hidden"
-          >
-            <div className="text-2xl text-blue-400 group-hover:scale-110 transition duration-300">👥</div>
-            <div className="text-xs font-bold text-gray-400 group-hover:text-gray-200 uppercase tracking-widest">MULTIPLAYER</div>
-            {!(authService.isAuthenticated() && !authService.isGuest()) && (
-              <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                <span className="text-xs font-mono text-gray-300 bg-black/80 px-2 py-1 rounded">Login Required</span>
-              </div>
-            )}
-          </div>
-
-
         </div>
       </div>
 

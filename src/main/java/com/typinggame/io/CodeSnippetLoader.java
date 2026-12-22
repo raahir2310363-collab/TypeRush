@@ -75,7 +75,7 @@ public class CodeSnippetLoader {
      */
     private String getFallbackSnippet(String language) {
         if ("java".equalsIgnoreCase(language)) {
-            return "public class FastFingers {\n" +
+            return "public class TypeRush {\n" +
                     "  public static void main(String[] args) {\n" +
                     "    System.out.println(\"Type fast!\");\n" +
                     "  }\n" +

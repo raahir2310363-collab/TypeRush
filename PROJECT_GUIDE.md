@@ -1,4 +1,4 @@
-# FastFingers - Complete Project Guide
+# TypeRush - Complete Project Guide
 
 > **A modern typing game with user accounts, multiplayer racing, and real-time statistics**
 
@@ -6,7 +6,7 @@
 
 ## 📖 Table of Contents
 
-1. [What is FastFingers?](#1-what-is-fastfingers)
+1. [What is TypeRush?](#1-what-is-typerush)
 2. [Key Features](#2-key-features)
 3. [How It Works](#3-how-it-works)
 4. [Technical Architecture](#4-technical-architecture)
@@ -14,9 +14,9 @@
 
 ---
 
-## 1. What is FastFingers?
+## 1. What is TypeRush?
 
-FastFingers is a **typing speed game** where you can:
+TypeRush is a **typing speed game** where you can:
 - Practice typing to improve your speed and accuracy
 - Create an account to track your progress over time
 - Race against other players in real-time multiplayer mode
@@ -934,7 +934,7 @@ Fast-Fingers/
 
 ## Summary
 
-FastFingers is a complete typing game with:
+TypeRush is a complete typing game with:
 - ✅ **Multiple game modes**: Practice (time/words), Code, Multiplayer
 - ✅ **User accounts**: Sign up, login, guest mode
 - ✅ **Real-time stats**: WPM updates every 200ms, live accuracy
