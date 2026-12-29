@@ -2,6 +2,8 @@ import React from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { clsx } from 'clsx';
 
+import { SubmitScore } from "../../pages/Leaderboard";
+
 const ResultScreen = ({
     wpm,
     rawWpm,
@@ -26,8 +28,8 @@ const ResultScreen = ({
     }));
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1530] animate-fadeIn">
-            <div className="w-full max-w-4xl px-8">
+        <div className="fixed inset-0 z-[60] overflow-y-auto flex items-start justify-center py-8 bg-[#1a1530] animate-fadeIn">
+            <div className="w-full max-w-4xl px-8 my-auto">
 
                 {/* Key Stats - Large Display */}
                 <div className="flex justify-center gap-16 mb-12">
@@ -115,6 +117,8 @@ const ResultScreen = ({
                         </ResponsiveContainer>
                     </div>
                 )}
+
+                <SubmitScore wpm={wpm} accuracy={accuracy} mode={language === "java" ? "Code" : "Practice"} />
 
                 {/* Action Buttons */}
                 <div className="flex justify-center gap-4">
