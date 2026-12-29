@@ -1,2 +1,36 @@
+# Maven and Java build output
+target/
+*.class
+hs_err_pid*.log
 
+# Frontend dependencies, builds and caches
+node_modules/
+frontend/dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# TypeRush runtime data and logs
 /leaderboard.jsonl
+/scores.dat
+/server_log.txt
+/spring_output.txt
+*.log
+
+# Local project copies and exports
+/TypeRush/
+/TypeRush*.zip
+
+# Editors and OS metadata
+.vscode/
+.idea/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
